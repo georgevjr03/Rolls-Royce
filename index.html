@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese · Customer Operations Officer MEA · Rolls-Royce Abu Dhabi</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #080b10;
+    --bg: #080b10;
+    --rr: #c9a84c; /* Rolls-Royce gold */
+    --rr2: #e2c06a;
+    --rr-dim: rgba(201,168,76,0.10);
+    --rr-border: rgba(201,168,76,0.28);
+    --silver: #A8A9AD;
+    --navy: #1C2B4A;
+    --white: #ffffff;
+    --off-white: #f0f0f0;
+    --muted: #8a8f9c;
+    --dark2: #0e1219;
+    --dark3: #131820;
+    --dark4: #1c2230;
+    --rule: rgba(255,255,255,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Syne', sans-serif; background: var(--bg); color: var(--white); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(8,11,16,0.96);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 50px; height: 56px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo-text { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--white); text-transform: uppercase; }
+  .nav-logo-text span { color: var(--rr); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--rr); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 50px 80px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #080b10 55%, #0d1020 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.03;
+    background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-glow {
+    position: absolute; top: 30%; left: 60%; transform: translate(-50%, -50%);
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-ticker { position: absolute; bottom: 0; left: 0; right: 0; height: 34px; overflow: hidden; background: rgba(201,168,76,0.06); border-top: 1px solid var(--rr-border); display: flex; align-items: center; }
+  .hero-ticker-inner { display: flex; white-space: nowrap; animation: ticker 70s linear infinite; font-family: 'DM Mono', monospace; font-size: 0.56rem; color: var(--rr); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .hero-content { position: relative; z-index: 2; margin-bottom: 52px; }
+  .hero-kicker { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--rr); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(3.8rem, 9vw, 7.5rem); font-weight: 800; color: #fff; line-height: 0.92; margin-bottom: 30px; }
+  .hero h1 em { font-style: normal; color: var(--rr); }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.57rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.12); color: #c5cad6; padding: 5px 12px; border-radius: 2px; }
+  .pill.live { background: rgba(201,168,76,0.16); border-color: var(--rr); color: var(--rr2); }
+  .pill.rr { background: var(--rr-dim); border-color: var(--rr-border); color: var(--rr); }
+  .pill.highlight { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.18); color: #e0e5ec; }
+  .scroll-hint { position: absolute; bottom: 54px; right: 50px; font-family: 'DM Mono', monospace; font-size: 0.56rem; color: #333; letter-spacing: 0.1em; text-transform: uppercase; writing-mode: vertical-rl; }
+
+  /* STAT BANNER */
+  .exp-banner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; background: var(--dark3); border-bottom: 1px solid var(--rule); }
+  .exp-banner-item { flex: 1; min-width: 140px; padding: 26px 28px; text-align: center; }
+  .exp-divider { width: 1px; height: 48px; background: var(--rule); }
+  .exp-banner-label { font-family: 'DM Mono', monospace; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+  .exp-banner-val { font-size: 2.1rem; font-weight: 800; color: var(--rr); line-height: 1; }
+  .exp-banner-sub { font-family: 'DM Mono', monospace; font-size: 0.54rem; color: #444; margin-top: 4px; }
+
+  /* METRICS STRIP */
+  .metrics { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--dark2); }
+  .metric-item { padding: 30px 22px; border-right: 1px solid var(--rule); }
+  .metric-item:last-child { border-right: none; }
+  .metric-num { font-size: 1.9rem; font-weight: 800; color: var(--rr); line-height: 1; margin-bottom: 8px; }
+  .metric-desc { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); letter-spacing: 0.04em; line-height: 1.65; }
+
+  /* SECTIONS */
+  .section { padding: 80px 50px; max-width: 1200px; margin: 0 auto; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--rr); margin-bottom: 12px; }
+  .section-title { font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.1; margin-bottom: 40px; border-bottom: 1px solid var(--rule); padding-bottom: 20px; color: #fff; }
+
+  /* JD MATCH */
+  .jd-match { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--rule); }
+  .jd-pane { background: var(--dark3); padding: 32px 28px; font-family: 'DM Mono', monospace; font-size: 0.7rem; line-height: 1.9; color: #ccc; }
+  .pane-label { font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 20px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+  .jd-pane .k { color: #93c5fd; font-weight: 500; }
+  .jd-pane .v { color: #e5e5e5; font-weight: 500; }
+  .jd-pane .s { color: #9ca3af; }
+  .jd-pane .c { color: #444; }
+  .jd-pane .tick { color: #4ade80; font-weight: 700; margin: 0 4px; }
+  .jd-pane .part { color: #fbbf24; font-weight: 700; margin: 0 4px; }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 52px; }
+  .tl-item { padding-left: 28px; border-left: 2px solid var(--rr); }
+  .tl-date { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rr); margin-bottom: 4px; }
+  .tl-date-span { color: var(--muted); font-weight: 300; }
+  .tl-role { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .tl-co { font-family: 'DM Mono', monospace; font-size: 0.66rem; color: var(--muted); margin-bottom: 4px; }
+  .tl-dept { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: var(--rr); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; opacity: 0.85; }
+  .tl-points { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+  .tl-points li { font-size: 0.87rem; line-height: 1.65; color: #b8bec9; padding-left: 16px; position: relative; }
+  .tl-points li::before { content: "→"; position: absolute; left: 0; color: var(--rr); font-size: 0.8rem; }
+  .tl-points li strong { color: #e5e5e5; }
+  .tl-win { font-family: 'DM Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rr); border-left: 3px solid var(--rr); padding: 8px 12px; margin-top: 10px; line-height: 1.5; background: var(--rr-dim); }
+
+  /* WHY RR */
+  .why-section { padding: 80px 50px; background: #050709; }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .why-card { background: var(--dark3); border: 1px solid var(--rule); padding: 32px 28px; border-top: 3px solid var(--rr); transition: background 0.2s; }
+  .why-card:hover { background: var(--dark4); }
+  .why-num { font-family: 'DM Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--rr); opacity: 0.30; margin-bottom: 16px; }
+  .why-card h3 { font-size: 0.98rem; font-weight: 700; color: #fff; margin-bottom: 14px; }
+  .why-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.75; }
+
+  /* CERTS */
+  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .cert-card { background: var(--dark3); border: 1px solid var(--rule); padding: 28px; transition: border-color 0.2s; }
+  .cert-card:hover { border-color: var(--rr-border); }
+  .cert-org { font-family: 'DM Mono', monospace; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--rr); }
+  .cert-name { font-size: 0.98rem; font-weight: 700; color: #fff; margin: 8px 0; }
+  .cert-desc { font-size: 0.81rem; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+  .cert-badge { font-family: 'DM Mono', monospace; font-size: 0.54rem; text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid var(--rule); padding: 4px 10px; color: var(--muted); border-radius: 2px; }
+  .cert-badge.preferred { background: var(--rr); color: #080b10; border-color: var(--rr); font-weight: 700; }
+
+  /* SKILLS */
+  .skills-matrix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .skill-group h3 { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rr); margin-bottom: 12px; font-family: 'DM Mono', monospace; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stag { font-family: 'DM Mono', monospace; font-size: 0.56rem; padding: 4px 10px; border: 1px solid var(--rule); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; border-radius: 2px; }
+  .stag.hot { background: var(--rr); color: #080b10; border-color: var(--rr); font-weight: 700; }
+  .stag.core { background: var(--dark4); color: #bcc2cc; border-color: rgba(255,255,255,0.1); }
+
+  /* PROJECTS */
+  .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .proj-card { background: var(--dark3); border: 1px solid var(--rule); padding: 28px; border-top: 3px solid transparent; transition: border-top-color 0.2s; }
+  .proj-card:hover { border-top-color: var(--rr); }
+  .proj-tag { font-family: 'DM Mono', monospace; font-size: 0.54rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--rr); margin-bottom: 8px; }
+  .proj-name { font-size: 0.98rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .proj-desc { font-size: 0.81rem; color: var(--muted); line-height: 1.7; }
+
+  /* SELECTIVE */
+  .select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .select-card { background: var(--dark3); border: 1px solid var(--rule); padding: 28px; transition: border-color 0.2s; }
+  .select-card:hover { border-color: var(--rr-border); }
+  .select-org { font-family: 'DM Mono', monospace; font-size: 0.54rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--rr); }
+  .select-card h3 { font-size: 0.93rem; font-weight: 700; margin-bottom: 10px; color: #fff; margin-top: 6px; }
+  .select-card p { font-size: 0.81rem; color: var(--muted); line-height: 1.7; }
+
+  /* CONTACT */
+  .contact-section { background: #050709; padding: 80px 50px; display: flex; gap: 80px; flex-wrap: wrap; border-top: 1px solid var(--rule); }
+  .contact-section h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800; color: #fff; line-height: 1.15; }
+  .contact-section h2 span { color: var(--rr); }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: 280px; justify-content: center; }
+  .c-link { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid var(--rule); text-decoration: none; transition: background 0.2s, border-color 0.2s; }
+  .c-link:hover { background: var(--rr-dim); border-color: var(--rr-border); }
+  .c-label { font-family: 'DM Mono', monospace; font-size: 0.54rem; text-transform: uppercase; letter-spacing: 0.1em; color: #444; display: block; margin-bottom: 4px; }
+  .c-val { font-size: 0.87rem; color: #fff; font-weight: 600; }
+
+  footer { background: #050709; border-top: 1px solid var(--rule); padding: 24px 50px; display: flex; flex-direction: column; gap: 8px; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: #2d3240; letter-spacing: 0.06em; }
+  footer span { color: var(--rr); }
+
+  /* RR accent bar */
+  .rr-bar { position: fixed; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--rr) 0%, transparent 100%); opacity: 0.2; z-index: 50; }
+  .rr-pulse { position: fixed; left: 0; width: 3px; height: 60px; background: var(--rr); z-index: 51; animation: rrScroll 10s ease-in-out infinite; }
+  @keyframes rrScroll { 0%,100% { top: 5%; opacity: 1; } 50% { top: 85%; opacity: 0.5; } }
+</style>
+</head>
+<body>
+
+<div class="rr-bar"></div>
+<div class="rr-pulse"></div>
+
+<nav>
+  <span class="nav-logo-text">George <span>Varughese</span> · Customer Operations Officer MEA · Rolls-Royce</span>
+  <div class="nav-links">
+    <a href="#match">JD Match</a>
+    <a href="#experience">Experience</a>
+    <a href="#why">Why Rolls-Royce</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-ticker">
+    <div class="hero-ticker-inner">
+      Customer Operations Officer MEA · Rolls-Royce Abu Dhabi &nbsp;·&nbsp; Stakeholder Coordination · Project Management · Process Improvement &nbsp;·&nbsp; Microsoft Office Suite · SQL · Python · Dashboards &nbsp;·&nbsp; MIT-Founded Startup · US Engineering Culture &nbsp;·&nbsp; McKinsey Forward · Oxford OxML · HPAIR Harvard &nbsp;·&nbsp; UAE Residency Visa · Immediate Start &nbsp;·&nbsp; Trusted to Deliver Excellence &nbsp;·&nbsp; 40% Automation Impact · 7× Defect Reduction &nbsp;·&nbsp; Closing 16.06.2026 &nbsp;·&nbsp;
+      Customer Operations Officer MEA · Rolls-Royce Abu Dhabi &nbsp;·&nbsp; Stakeholder Coordination · Project Management · Process Improvement &nbsp;·&nbsp; Microsoft Office Suite · SQL · Python · Dashboards &nbsp;·&nbsp; MIT-Founded Startup · US Engineering Culture &nbsp;·&nbsp; McKinsey Forward · Oxford OxML · HPAIR Harvard &nbsp;·&nbsp; UAE Residency Visa · Immediate Start &nbsp;·&nbsp; Trusted to Deliver Excellence &nbsp;·&nbsp; 40% Automation Impact · 7× Defect Reduction &nbsp;·&nbsp; Closing 16.06.2026 &nbsp;·&nbsp;
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-kicker">Application Portfolio · Customer Operations Officer MEA · Rolls-Royce · Abu Dhabi, UAE · Closing 16.06.2026</div>
+    <h1>George<br><em>Varughese</em></h1>
+    <div class="hero-meta">
+      <span class="pill live">Available Now · UAE Residency Visa · Dubai-Based</span>
+      <span class="pill rr">Rolls-Royce · Customer Operations Officer MEA · Abu Dhabi</span>
+      <span class="pill">2+ Years Stakeholder Coordination · Operational Reporting · Process Improvement</span>
+      <span class="pill highlight">UAE & KSA Government Delivery · MIT Startup Culture</span>
+      <span class="pill">McKinsey Forward · Oxford OxML · HPAIR Harvard</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- STAT BANNER -->
+<div class="exp-banner">
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Coordination Experience</div>
+    <div class="exp-banner-val">2+</div>
+    <div class="exp-banner-sub">Years · Multi-Stakeholder · UAE & KSA · 2023–Present</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Process Improvement</div>
+    <div class="exp-banner-val">40%</div>
+    <div class="exp-banner-sub">Reporting Overhead Reduction · UAE Gov Client</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Operational Recovery</div>
+    <div class="exp-banner-val">7×</div>
+    <div class="exp-banner-sub">System Defect Reduction · 15% → &lt;2% · 6 Weeks · Zero Downtime</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Cloud Certifications</div>
+    <div class="exp-banner-val">2</div>
+    <div class="exp-banner-sub">AWS CCP · Azure AZ-900 · High Learning Agility</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Global Programmes</div>
+    <div class="exp-banner-val">3</div>
+    <div class="exp-banner-sub">McKinsey · Oxford · Harvard</div>
+  </div>
+</div>
+
+<!-- METRICS STRIP -->
+<div class="metrics">
+  <div class="metric-item">
+    <div class="metric-num">OPS</div>
+    <div class="metric-desc">Live Operational Systems · Stakeholder Coordination · Zero Downtime Delivery · UAE & KSA Government</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">MIT</div>
+    <div class="metric-desc">Founded Startup Culture · US Engineering Standard · Cross-Timezone · High-Velocity Delivery</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">GCC</div>
+    <div class="metric-desc">UAE & KSA Enterprise Delivery · Government-Sector Operations · Regional Fluency · Multi-Market</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">IT</div>
+    <div class="metric-desc">Advanced Microsoft Office Suite · SQL · Python · Power BI · SharePoint · AWS · Azure DevOps</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">Now</div>
+    <div class="metric-desc">Immediate Start · UAE Residency Visa · Dubai-Based · Abu Dhabi Ready</div>
+  </div>
+</div>
+
+<!-- JD MATCH -->
+<section class="section" id="match" style="background: var(--dark3); max-width: 100%; padding: 80px 50px;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Job Description vs. Profile</div>
+    <div class="section-title">Requirement Match —<br>Every Line Accounted For</div>
+    <p style="font-size:0.87rem; color:var(--muted); max-width:680px; margin-bottom:32px; line-height:1.7;">
+      The Rolls-Royce Customer Operations Officer role maps directly to 2+ years of multi-party coordination, stakeholder management, operational tools development, structured reporting, and process improvement — delivered for UAE and Saudi Arabia government and enterprise clients.
+    </p>
+    <div class="jd-match">
+      <div class="jd-pane">
+        <div class="pane-label">Rolls-Royce — Customer Operations Officer MEA · Key Accountabilities</div>
+<span class="c">// Role Requirements</span>
+{
+  <span class="k">"stakeholder_relationships"</span>: <span class="s">"Develop effective working relationships
+    with Engineering, Maintenance Planning,
+    Operational Planning, Customer Regional Team"</span>,
+
+  <span class="k">"customer_influence"</span>: <span class="s">"Influencing the Customer to ensure
+    maintenance activities scheduled and
+    executed according to agreed plans"</span>,
+
+  <span class="k">"rr_team_coordination"</span>: <span class="s">"Coordinating Rolls-Royce teams in
+    support of on-wing and off-wing
+    activities"</span>,
+
+  <span class="k">"tools_and_processes"</span>: <span class="s">"Maintaining and developing tools
+    and processes to aid smooth operation
+    for Aftermarket Operations Team"</span>,
+
+  <span class="k">"regional_integration"</span>: <span class="s">"Integration and alignment with Customer
+    Regional Team Abu Dhabi and Service
+    Teams Derby"</span>,
+
+  <span class="k">"technical_degree"</span>: <span class="s">"BSc or BEng or strong relevant
+    experience · technical or numerate
+    discipline"</span>,
+
+  <span class="k">"it_skills"</span>: <span class="s">"Proficient IT skills, fluent across
+    Microsoft Office suite"</span>,
+
+  <span class="k">"environment"</span>: <span class="s">"Multifunctional and multicultural
+    environment · self-motivated"</span>
+}
+      </div>
+      <div class="jd-pane">
+        <div class="pane-label">George Varughese — Evidence Mapping · 2+ Years Production</div>
+<span class="c">// Confirmed: Active across all requirements</span>
+{
+  <span class="k">"stakeholder_relationships"</span>: <span class="tick">✓</span> <span class="v">PRODUCTION — MULTI-PARTY COORDINATION</span>
+  <span class="c">  // Reach Group: coordination between analyst teams + UAE/KSA gov clients</span>
+  <span class="c">  // Emdad: sole stakeholder interface for Saudi gov IT 6-week incident</span>
+
+  <span class="k">"customer_influence"</span>: <span class="tick">✓</span> <span class="v">CLIENT ALIGNMENT & TIMELINE MANAGEMENT</span>
+  <span class="c">  // Managing client stakeholders on reporting timelines & data requests</span>
+  <span class="c">  // Ensuring operational plans are executed to agreed schedules</span>
+
+  <span class="k">"rr_team_coordination"</span>: <span class="tick">✓</span> <span class="v">CROSS-FUNCTIONAL COORDINATION DAILY</span>
+  <span class="c">  // UAE-Sweden-USA coordination at Maura (MIT startup)</span>
+  <span class="c">  // Internal team ↔ external client liaison at Reach Group</span>
+
+  <span class="k">"tools_and_processes"</span>: <span class="tick">✓</span> <span class="v">SOPs · TEMPLATES · AUTOMATION PIPELINES</span>
+  <span class="c">  // Built reporting templates & SOPs at Reach Group (40% overhead reduction)</span>
+  <span class="c">  // Rebuilt operational documentation from scratch at Emdad post-incident</span>
+
+  <span class="k">"regional_integration"</span>: <span class="tick">✓</span> <span class="v">MULTI-REGION · UAE · KSA · INTERNATIONAL</span>
+  <span class="c">  // Alignment across UAE, KSA, US, Sweden teams in current/prior roles</span>
+  <span class="c">  // UAE residency, deep GCC market fluency, Abu Dhabi ready</span>
+
+  <span class="k">"technical_degree"</span>: <span class="tick">✓</span> <span class="v">B.TECH CSE — IIIT KOTTAYAM 2025 · UAE VISA</span>
+  <span class="c">  // Business Analytics · Database Systems · Statistics · AI · Networks</span>
+
+  <span class="k">"it_skills"</span>: <span class="tick">✓</span> <span class="v">ADVANCED OFFICE · SQL · PYTHON · PRODUCTION DAILY</span>
+  <span class="c">  // Excel: pivot tables, VLOOKUP, dashboards · Word/PPT: client deliverables</span>
+  <span class="c">  // SQL, Python, Power BI, SharePoint, AWS, Azure DevOps</span>
+
+  <span class="k">"environment"</span>: <span class="tick">✓</span> <span class="v">UAE · KSA · USA · SWEDEN — MULTI-CULTURAL</span>
+  <span class="c">  // MIT US-culture startup + GCC government + global programme selection</span>
+}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" style="max-width:100%; padding:80px 50px; background:var(--bg);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Career Track · 2+ Years Operational Coordination</div>
+    <div class="section-title">Experience</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">May 2025 – Present <span class="tl-date-span">Current · Full-Time</span></div>
+        <div class="tl-role">Operations Analyst & Reporting Coordinator</div>
+        <div class="tl-co">Reach Group · Dubai, UAE</div>
+        <div class="tl-dept">Stakeholder Coordination · Operational Reporting · Process Improvement · UAE & KSA Government Clients</div>
+        <ul class="tl-points">
+          <li><strong>Multi-party stakeholder coordination:</strong> Serve as the primary coordination point between internal analyst teams and UAE and Saudi Arabia government agency clients — managing data requests, aligning reporting timelines, and ensuring information accuracy across all parties in recurring business review cycles.</li>
+          <li><strong>Maintaining and developing operational tools and processes:</strong> Own the reporting templates, SOPs, and workflow processes the team depends on — designing standardised systems that improve consistency and allow the operation to run smoothly without manual intervention at every step.</li>
+          <li><strong>40% process efficiency improvement:</strong> Developed Python automation reducing manual reporting overhead by 40% for a live UAE government client — identifying the inefficiency, building the solution, and maintaining it. Exactly the tools-and-processes mandate a customer operations function carries.</li>
+          <li><strong>Structured report preparation for senior stakeholders:</strong> Prepared and published weekly and quarterly business review reports — compiling multi-source data, presenting findings to senior government client leadership in clear, decision-ready formats.</li>
+          <li><strong>SQL-driven data compilation:</strong> Wrote SQL queries to extract, transform, and compile operational data from multiple source systems — generating structured analytical outputs on recurring cycles for UAE and KSA clients.</li>
+          <li><strong>Dashboard and KPI monitoring:</strong> Designed analytical dashboards enabling client stakeholders to monitor operational KPIs, identify trends, and make informed decisions across UAE and Saudi Arabia operations.</li>
+        </ul>
+        <div class="tl-win">OUTCOME: 40% process overhead reduction · reliable coordination and structured reporting for live UAE and KSA government clients on recurring cycles</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Oct 2024 – May 2025 <span class="tl-date-span">Full-Time · KSA Remote</span></div>
+        <div class="tl-role">Data Investigation & Operations Analyst</div>
+        <div class="tl-co">Emdad Human Resources Company · Riyadh, KSA (Remote from UAE)</div>
+        <div class="tl-dept">Live Operational Systems · Root-Cause Analysis · Government Stakeholder Interface · Saudi Arabia</div>
+        <ul class="tl-points">
+          <li><strong>Sole analyst — live government operations crisis:</strong> Deployed as the only analyst accountable for a live Saudi government data system failure — 500+ active records, 15% defect rate, zero documentation, fully operational. Full ownership of investigation, corrective actions, and stakeholder interface throughout.</li>
+          <li><strong>Cross-functional coordination under pressure:</strong> Served as the sole interface between the technical investigation and Saudi government IT stakeholders for six weeks — coordinating corrective actions, managing expectations, and ensuring that decisions were informed by accurate data at every stage.</li>
+          <li><strong>Root-cause investigation and structured findings:</strong> Identified three distinct categories of operational defects, mapped error propagation paths, and produced structured findings reports and corrective action plans for senior government stakeholders.</li>
+          <li><strong>7× operational improvement, zero downtime:</strong> Reduced the live defect rate from 15% to under 2% in six weeks with zero operational downtime — demonstrating the pressure tolerance and coordination discipline that a customer operations function requires when service continuity is at stake.</li>
+          <li><strong>Comprehensive documentation and SOPs:</strong> Produced data flow diagrams, defect analysis reports, and operational SOPs enabling the client team to independently maintain system quality post-handover.</li>
+        </ul>
+        <div class="tl-win">OUTCOME: 7× defect reduction as sole analyst on a live government system, zero downtime — the operational pressure and coordination discipline Rolls-Royce Customer Operations demands</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Jun 2024 – Oct 2024 <span class="tl-date-span">Full-Time · MIT Startup · USA Remote</span></div>
+        <div class="tl-role">Technical Analyst & Data Systems Developer</div>
+        <div class="tl-co">Maura (MIT-Founded AI Startup) · San Francisco, USA (Remote)</div>
+        <div class="tl-dept">US Engineering Culture · Cross-Functional Coordination · International Teams · UAE · Sweden · USA</div>
+        <ul class="tl-points">
+          <li><strong>Cross-timezone, cross-functional coordination:</strong> Coordinated analytical delivery and data systems work across teams in UAE, Sweden, and the USA — maintaining systematic records, aligning across time zones, and meeting the precision standards of a US/MIT engineering culture where imprecision is simply not accepted.</li>
+          <li><strong>Production systems from first principles:</strong> Built data collection and analytical systems inside a US-culture MIT-founded startup — full ownership of schemas, ingestion pipelines, and analytical output quality under high-performance international standards.</li>
+          <li><strong>Structured research and documentation:</strong> Applied rigorous documentation standards across all deliverables — the same documentation and process discipline that an aftermarket operations function depends on when coordinating between engineering, planning, and customer teams.</li>
+        </ul>
+        <div class="tl-win">OUTCOME: Production systems delivery inside MIT/US-culture startup — an international coordination standard and cross-functional discipline most UAE-based candidates at this level will not have</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY ROLLS-ROYCE -->
+<div class="why-section" id="why">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Fit · Motivation · Mission Alignment</div>
+    <div class="section-title" style="border-bottom:1px solid var(--rule); padding-bottom:20px;">Why Rolls-Royce —<br>Why This Role Specifically</div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <h3>Trusted to Deliver Excellence — Not a Slogan</h3>
+        <p>Rolls-Royce's defining principle is also the operating standard I have applied in live environments: at Emdad, where I was the only analyst accountable for a live government system and where failure would have had real operational consequences; at Reach Group, where my reports inform decisions for UAE and KSA government clients; at Maura, where US engineering culture made anything less than excellence simply unacceptable. The Rolls-Royce standard is not new to me. It is the standard I have been building toward.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <h3>Abu Dhabi · The Heart of MEA Aviation</h3>
+        <p>Rolls-Royce powers a significant portion of the Gulf aviation fleet — including Etihad, which operates from Abu Dhabi, and the broader Emirates and GCC network. The MEA aftermarket operations team in Abu Dhabi is the link between Rolls-Royce's Derby engineering functions and the airline customers who depend on engine availability for their schedules. That is not a support function. It is a high-consequence customer relationship and coordination responsibility, and it sits in a market I have two years of deep delivery experience in.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <h3>The Coordination Mandate is Exactly My Track Record</h3>
+        <p>The Customer Operations Officer role requires coordinating engineering teams, influencing maintenance scheduling, aligning regional and Derby teams, and maintaining the operational tools that make it all run. For two years, that is what I have been doing — coordinating between technical teams and client stakeholders, maintaining the reporting tools and SOPs that live operations depend on, and ensuring that information flows accurately between all parties. The context shifts from data reporting to aftermarket services. The coordination discipline is the same.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <h3>High Learning Agility — Provable, Not Claimed</h3>
+        <p>I have no direct aerospace background. I am applying with transparency about that. What I bring instead is a provable pattern of rapid, structured learning in new technical domains — a MIT-founded startup, Saudi government systems, UAE enterprise clients, all within two years, all delivering production outcomes. The McKinsey Forward Programme and Oxford OxML were global competitive selections on exactly this analytical and learning capability. New domain, new tools, new stakeholder culture: I get up to speed fast, and I have the record to show it.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <h3>MIT Startup Culture + GCC Market Depth</h3>
+        <p>Rolls-Royce's Abu Dhabi operations require someone who can work with the rigour of a global engineering organisation and navigate the relationship-oriented culture of the Gulf market simultaneously. My experience spans both ends: US/MIT engineering culture where precision is non-negotiable, and two years of UAE and KSA government client delivery where regional fluency and stakeholder trust are the foundation of everything. That combination — international precision standards plus deep GCC market experience — is genuinely rare at this level.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <h3>The Rolls-Royce Standard Raises Mine</h3>
+        <p>McKinsey Forward and Oxford OxML were deliberate choices over easier alternatives — I pursue environments where the standard is highest because that is where I develop fastest. Rolls-Royce operates at a standard that very few organisations in the world match: precision engineering, global advisory, and the expectation that every function — including customer operations — upholds the same level of excellence. That is not a concern. It is the point. I would not be applying to Rolls-Royce if I were not confident I could meet and grow into that standard.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certifications" style="max-width:100%; padding:80px 50px; background:var(--dark2);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Qualifications</div>
+    <div class="section-title">Certifications &<br>Selective Programmes</div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <span class="cert-org">Amazon Web Services</span>
+        <div class="cert-name">AWS Certified Cloud Practitioner</div>
+        <div class="cert-desc">Cloud infrastructure, IAM, and services — relevant to understanding Rolls-Royce's digital operations infrastructure and supporting cloud-integrated tools for the Aftermarket Operations Team.</div>
+        <span class="cert-badge preferred">Active · Feb 2024</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">Microsoft</span>
+        <div class="cert-name">Azure Fundamentals AZ-900</div>
+        <div class="cert-desc">Azure cloud fundamentals — strong foundation for Microsoft-stack environments including the Office suite, SharePoint, and cloud-integrated reporting tools central to operations coordination work.</div>
+        <span class="cert-badge preferred">Active · Microsoft Stack</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">McKinsey & Company</span>
+        <div class="cert-name">Forward Programme 2025</div>
+        <div class="cert-desc">Globally competitive selection — structured analytical problem-solving, root-cause reasoning, and improvement-oriented decision frameworks. Reflects the structured thinking that separates good operations coordinators from exceptional ones.</div>
+        <span class="cert-badge preferred">Competitive · Global Selection</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">University of Oxford</span>
+        <div class="cert-name">OxML Machine Learning Summer School 2025</div>
+        <div class="cert-desc">Oxford's competitive ML Summer School — in-depth AI/ML fundamentals from worldwide applicants. Reflects proactive analytical development and the learning agility that enables rapid capability growth in new technical domains — directly applicable to mastering Rolls-Royce's operational tools and systems.</div>
+        <span class="cert-badge preferred">Oxford · Global Competitive Selection</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills" style="max-width:100%; padding:80px 50px; background:var(--dark3);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Capabilities</div>
+    <div class="section-title">Skills Matrix</div>
+    <div class="skills-matrix">
+      <div class="skill-group">
+        <h3>Stakeholder & Client Coordination (Active Production)</h3>
+        <div class="skill-tags">
+          <span class="stag hot">Stakeholder Management</span>
+          <span class="stag hot">Multi-Party Coordination</span>
+          <span class="stag hot">Client Reporting</span>
+          <span class="stag hot">Timeline Management</span>
+          <span class="stag hot">Cross-Functional Teams</span>
+          <span class="stag hot">Government Client Interface</span>
+          <span class="stag core">Maintenance Scheduling (New)</span>
+          <span class="stag core">Aerospace Context (Learning)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools, Processes & Documentation</h3>
+        <div class="skill-tags">
+          <span class="stag hot">SOP Development</span>
+          <span class="stag hot">Process Improvement</span>
+          <span class="stag hot">Reporting Templates</span>
+          <span class="stag hot">Data Flow Documentation</span>
+          <span class="stag hot">Root-Cause Analysis</span>
+          <span class="stag core">Operational Manuals</span>
+          <span class="stag core">Quality Metrics</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>IT Systems & Microsoft Office Suite</h3>
+        <div class="skill-tags">
+          <span class="stag hot">Excel (Advanced)</span>
+          <span class="stag hot">Word</span>
+          <span class="stag hot">PowerPoint</span>
+          <span class="stag hot">SharePoint</span>
+          <span class="stag hot">SQL</span>
+          <span class="stag hot">Python</span>
+          <span class="stag hot">Power BI</span>
+          <span class="stag core">Azure DevOps</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Cross-Cultural & International Delivery</h3>
+        <div class="skill-tags">
+          <span class="stag hot">UAE Market · GCC</span>
+          <span class="stag hot">KSA Government Clients</span>
+          <span class="stag hot">US/MIT Engineering Culture</span>
+          <span class="stag hot">Cross-Timezone Coordination</span>
+          <span class="stag core">English (Fluent)</span>
+          <span class="stag core">Hindi (Intermediate)</span>
+          <span class="stag core">Arabic (Beginner)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTIVE PROGRAMMES -->
+<section class="section" id="selective" style="max-width:100%; padding:80px 50px; background:var(--bg);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Global Selection · Learning Agility</div>
+    <div class="section-title">Programmes &<br>Achievements</div>
+    <div class="select-grid">
+      <div class="select-card">
+        <span class="select-org">McKinsey & Company</span>
+        <h3>Forward Programme 2025</h3>
+        <p>Selected from worldwide candidates on analytical capability and structured problem-solving. McKinsey's root-cause-first, improvement-oriented framework directly shapes how I approach operational problems — diagnose precisely, coordinate the right parties, implement cleanly. That methodology is what a Customer Operations function lives on.</p>
+      </div>
+      <div class="select-card">
+        <span class="select-org">University of Oxford</span>
+        <h3>OxML Summer School 2025</h3>
+        <p>Accepted to Oxford's competitive ML Summer School — in-depth training in AI/ML fundamentals and advanced analytics from worldwide applicants. Demonstrates the proactive learning investment that enables rapid capability growth in new technical domains — the clearest evidence I have of genuine learning agility rather than the claimed kind.</p>
+      </div>
+      <div class="select-card">
+        <span class="select-org">Harvard University</span>
+        <h3>HPAIR Delegate 2025</h3>
+        <p>Selected as Harvard Project for Asian and International Relations delegate from thousands of global applicants — on academic merit, leadership, and cross-cultural engagement. The multi-national, cross-cultural relationship-building this reflects maps directly to Rolls-Royce's MEA customer operations mandate: Derby, Abu Dhabi, and multiple airline clients simultaneously.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" style="max-width:100%; padding:60px 50px 80px; background:var(--dark2);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Academic Foundation</div>
+    <div class="section-title">Education</div>
+    <div style="padding-left:28px; border-left:2px solid var(--rule);">
+      <div class="tl-date">2021 – 2025</div>
+      <div class="tl-role">B.Tech, Computer Science & Engineering</div>
+      <div class="tl-co">Indian Institute of Information Technology (IIIT) Kottayam</div>
+      <div style="margin-top:12px;">
+        <div style="font-family:'DM Mono',monospace; font-size:0.6rem; color:var(--muted); letter-spacing:0.06em; line-height:2;">
+          Business Analytics &nbsp;·&nbsp; Statistical Analysis &nbsp;·&nbsp; Database Systems &nbsp;·&nbsp; Project Management &nbsp;·&nbsp; Artificial Intelligence &nbsp;·&nbsp; Computer Networks &nbsp;·&nbsp; Data Structures & Algorithms &nbsp;·&nbsp; Operating Systems &nbsp;·&nbsp; Cryptography &nbsp;·&nbsp; Systems Design
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div>
+    <h2>Coordinated.<br><span>GCC-Ready.</span><br>Ready for Rolls-Royce.</h2>
+    <p style="color:var(--muted); font-size:0.84rem; margin-top:20px; line-height:1.7; max-width:380px;">
+      UAE Residency Visa, immediate start, Abu Dhabi ready. 2+ years of live operational coordination, stakeholder management, tools development, and structured reporting across UAE/KSA enterprise and MIT-founded US-culture startup environments. The Customer Operations Officer MEA role is the right next step for a coordinator with this exact profile — regional fluency, operational discipline, high learning agility, and genuine excitement about the service and customer relationship impact of getting operations right.
+    </p>
+  </div>
+  <div class="contact-links">
+    <a class="c-link" href="mailto:georgevjr03@gmail.com">
+      <div>
+        <span class="c-label">Email</span>
+        <span class="c-val">georgevjr03@gmail.com</span>
+      </div>
+    </a>
+    <a class="c-link" href="tel:+971509382514">
+      <div>
+        <span class="c-label">Phone · WhatsApp</span>
+        <span class="c-val">+971 50 938 2514</span>
+      </div>
+    </a>
+    <a class="c-link" href="https://github.com/georgevjr03" target="_blank">
+      <div>
+        <span class="c-label">GitHub</span>
+        <span class="c-val">github.com/georgevjr03</span>
+      </div>
+    </a>
+    <a class="c-link" href="#">
+      <div>
+        <span class="c-label">Location & Availability</span>
+        <span class="c-val">Dubai, UAE — UAE Residency Visa — Immediate Start</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>George Varughese Kaimoottil  ·  <span>Customer Operations Officer MEA</span>  ·  Rolls-Royce  ·  Abu Dhabi, UAE  ·  Closing 16.06.2026</p>
+  <p>2+ Years Operational Coordination · <span>Stakeholder Management · Process Improvement · Microsoft Office Suite · SQL · Python · UAE & KSA Government Delivery · MIT Startup Culture</span></p>
+</footer>
+
+</body>
+</html>
